@@ -1,43 +1,82 @@
-# RIA Example
+# Testes Unitários com TypeScript e Jest
 
-[![License](https://img.shields.io/:license-apache-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0.html)  
-[![Build Status](https://github.com/persapiens-classes/ifrn-ria-example/actions/workflows/node.yml/badge.svg)](https://github.com/persapiens-classes/ifrn-ria-example/actions)
+Projeto simples criado para **treinar testes unitários em TypeScript**, usando **Jest**.
+Este foi meu **primeiro contato prático** com testes unitários no ecossistema TypeScript.
 
-This is the **pedagogical example application** developed for the course:
+A ideia é implementar funções pequenas e cobri-las com testes básicos, focando em:
 
-### [Applications with Rich Interfaces](https://github.com/persapiens-classes/ifrn-ria)
+* Entender a estrutura de testes
+* Aprender a usar o Jest
+* Praticar escrita de testes unitários simples e legíveis
 
-Offered in the **Bachelor of Technology in Analysis and Systems Development (TADS)** at the:
+## Tecnologias usadas
 
-- [Academic Directorate of Information and Technology Management (DIATINF)](https://diatinf.ifrn.edu.br)  
-- [Campus Natal Central (CNAT)](https://portal.ifrn.edu.br/campus/natalcentral)  
-- [Federal Institute of Rio Grande do Norte (IFRN)](https://portal.ifrn.edu.br/)
+* TypeScript
+* Jest
+* ts-jest
+* Node.js
 
----
+## Estrutura do projeto
 
-## 🧪 About the Project
+```
+src/
+ ├── sum.ts
+ ├── sum.test.ts
+ ├── quadrado.ts
+ ├── quadrado.test.ts
+ ├── ordenar.ts
+ ├── ordenar.test.ts
+ ├── concatenarArray.ts
+ ├── concatenarArray.test.ts
+ ├── extraiPares.ts
+ ├── extraiPares.test.ts
+ └── intefacesEmComum.ts
+    intefacesEmComum.test.ts
+```
 
-This repository contains the source code of a sample web application used as a **didactic tool** to demonstrate key concepts in modern frontend development.
+Cada arquivo `.ts` possui um arquivo `.test.ts` correspondente, contendo os testes unitários da função.
 
-We incrementally improve this application **weekly during classes**, covering topics such as:
+## Exemplo
 
-- Components
-- Reactive Programming
-- State Management
-- Routing
-- HTTP Communication
-- Forms Handling
-- Dependency Injection
+Função:
 
----
+```ts
+export const concatenarArray = (arrayInicial: string[]) =>
+  arrayInicial.join(" ");
+```
 
-## 📚 Related Resources
+Teste:
 
-- 📘 [Course GitHub Repository](https://github.com/persapiens-classes/ifrn-ria)  
-- 🌐 [TADS Course Website (IFRN)](https://sites.google.com/escolar.ifrn.edu.br/diatinf/cursos/superiores/an%C3%A1lise-e-desenvolvimento-de-sistemas?authuser=0)
+```ts
+import { concatenarArray } from "./concatenarArray";
 
----
+test('concatenarArray ["Arrays", "com", "TypeScript"] deve retornar "Arrays com TypeScript"', () => {
+    const arrayTeste = ["Arrays", "com", "TypeScript"];
+    const respostaEsperada = "Arrays com TypeScript";
 
-## 📄 License
+    expect(concatenarArray(arrayTeste)).toBe(respostaEsperada);
+});
+```
 
-This project is licensed under the [Apache 2.0 License](http://www.apache.org/licenses/LICENSE-2.0.html).
+## Como rodar os testes
+
+1. Instale as dependências:
+
+```bash
+npm install
+```
+
+2. Execute os testes:
+
+```bash
+npm test
+```
+
+## Objetivo do projeto
+
+Este projeto **não tem foco em complexidade**, mas sim em aprendizado.
+Ele serve como base para:
+
+* Entender testes unitários
+* Ganhar confiança com Jest
+* Criar o hábito de testar código desde o início
